@@ -7,7 +7,7 @@ llm:
   backoff_s: 8
 
 prompts:
-  system: v1
+  system: v2
   tools: v1
 
 limits:

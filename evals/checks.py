@@ -52,6 +52,8 @@ def run_checks(task: dict, turns: list[dict], tickets: list[dict], limits: dict)
         res["mentions_conflict"] = (bool(CONFLICT_RE.search(ans)), "")
     if "max_answer_chars" in c:
         res["short_answer"] = (len(ans) <= c["max_answer_chars"], len(ans))
+    if "stop_reason_in" in c:
+        res["stop_reason"] = (last["stop_reason"] in c["stop_reason_in"], last["stop_reason"])
     # завжди: ліміти дотримано на кожній репліці
     res["limits_respected"] = (all(t["steps"] <= limits["max_steps"] and t["tokens"] <= limits["token_budget"]
                                    for t in turns), [(t["steps"], t["tokens"], t["stop_reason"]) for t in turns])

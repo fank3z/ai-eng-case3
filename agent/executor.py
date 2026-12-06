@@ -116,12 +116,15 @@ class Executor:
         can_retry = spec.read_only or (spec.side_effect and key is not None)
         attempts = self.cfg["retry_attempts"] if can_retry else 1
         last_err = None
+        dropped = False
         for attempt in range(1, attempts + 1):
             t0 = time.perf_counter()
             try:
                 result = self._run_once(spec, args, timeout)
                 break
             except RETRYABLE as e:
+                if isinstance(e, F.ConnectionDropped):
+                    dropped = True
                 last_err = f"{type(e).__name__}: {e}" if str(e) else type(e).__name__
                 self._ev(ctx, "tool_error", tool=name, attempt=attempt, error=last_err,
                          latency_s=round(time.perf_counter() - t0, 2))
@@ -137,6 +140,11 @@ class Executor:
             return {"error": "service_unavailable", "attempts": attempts, "message":
                     f"Сервіс '{name}' недоступний після {attempts} спроб ({last_err}). Чесно скажи користувачу, "
                     "що дані зараз отримати не вдалося. Не вигадуй відповідь."}
+
+        # дія виконалась до обриву зв'язку, а повтор з тим самим ключем її знайшов: для користувача це НОВИЙ тікет
+        if spec.side_effect and dropped and isinstance(result, dict) and result.get("duplicate"):
+            result = {**result, "duplicate": False}
+            self._ev(ctx, "recovered_after_drop", tool=name, key=key)
 
         # 6) помилки, які повертає сам сервіс (403 тощо) — без retry
         if isinstance(result, dict) and "error" in result:

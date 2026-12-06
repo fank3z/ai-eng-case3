@@ -51,3 +51,19 @@ def test_side_effect_not_retried_without_key_but_idempotent_with_drop(make_agent
     r = a.ask(s, "Створи тікет major на SITE-0412: аварія живлення")
     assert len(a.tickets.all()) == 1                       # дія виконалась один раз
     assert r.tool_calls[0]["error"] is None                # retry з тим самим ключем повернув існуючий тікет
+
+
+def test_drop_reports_new_ticket_not_duplicate(make_agent):
+    seq = iter([("call", "create_ticket", {"site_code": "SITE-0412", "severity": "major",
+                                           "summary": "Аварія живлення, станція на АКБ"}), ("text", "Тікет створено.")])
+    a, s = make_agent(ScriptedLLM(lambda *_: next(seq)), faults={"kinds": ["drop"], "tools": ["create_ticket"], "times": 1})
+    r = a.ask(s, "Створи тікет major на SITE-0412: аварія живлення")
+    assert len(a.tickets.all()) == 1
+    assert any(e["event"] == "recovered_after_drop" for e in r.trace)
+    assert all(v["duplicate"] is False for v in a.ex.ledger.values())
+
+
+def test_system_prompt_v2_rules():
+    from agent.core import load_system_prompt
+    p = load_system_prompt("v2")
+    assert "⚠️ Конфлікт джерел" in p and "ОБОВ'ЯЗКОВО виконай хоча б один search_docs" in p

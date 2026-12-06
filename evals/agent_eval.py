@@ -29,9 +29,10 @@ log = logging.getLogger("agent_eval")
 
 def run_task(rt: Runtime, task: dict, workdir: Path) -> dict:
     cfg = rt.cfg
-    saved_timeout = cfg["limits"]["tool_timeout_s"]
+    saved_limits = dict(cfg["limits"])
     if task.get("tool_timeout_s"):
         cfg["limits"]["tool_timeout_s"] = task["tool_timeout_s"]
+    cfg["limits"].update(task.get("limits", {}))          # ліміти на задачу (напр. a19)
     policy = task.get("confirm", "deny")
     confirmations = []
     def confirm(tool, args):
@@ -53,7 +54,8 @@ def run_task(rt: Runtime, task: dict, workdir: Path) -> dict:
             if fb and fb["after_turn"] == i:
                 sess.long.add_feedback(sess.last_q, sess.last_a, fb["rating"], fb.get("correction"))
     finally:
-        cfg["limits"]["tool_timeout_s"] = saved_timeout
+        cfg["limits"].clear()
+        cfg["limits"].update(saved_limits)
     tickets = agent.tickets.all()
     checks = run_checks(task, turns, tickets, cfg["limits"])
     errored = any(t["stop_reason"] == "llm_error" for t in turns)
