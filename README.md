@@ -119,3 +119,6 @@ Gemini free tier → $0 (≈10 RPM, тому ~7 с між викликами). E
 `pricing_usd_per_1m` в `agent_config.yaml`, звіт рахує `$ / 1000 запитів`.
 
 Блок 2 (RAG + evals) описано в `docs/README_block2.md`, звіт — `docs/REPORT_block2.md`.
+
+CI: `.github/workflows/agent.yml` — детерміновані тести агента на кожен push; eval агента з моделлю — вручну (Actions → Agent → Run workflow).
+RAG-evals блоку 2 працюють у репозиторії блоку 2 (ai-eng-case2).
