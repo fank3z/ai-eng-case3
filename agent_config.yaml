@@ -1,0 +1,44 @@
+llm:
+  model: gemini-3.5-flash-lite
+  temperature: 0.0
+  min_interval_s: 7        # free tier ~10 RPM
+  timeout_s: 60
+  max_retries: 4
+  backoff_s: 8
+
+prompts:
+  system: v1
+  tools: v1
+
+limits:
+  max_steps: 6             # викликів LLM на один запит
+  token_budget: 30000      # вхідні + вихідні токени на запит
+  finalize_at: 0.85        # з 85% бюджету — фінальна відповідь без інструментів
+  request_timeout_s: 240   # весь запит (з урахуванням тротлінгу free tier)
+  finalize_reserve_s: 15
+  tool_timeout_s: 15       # один виклик інструмента
+  max_calls_per_step: 4
+
+retry:                     # лише безпечні (read-only) виклики або дії з ключем ідемпотентності
+  attempts: 3
+  backoff_s: 1.0           # 1, 2 с
+
+memory:
+  short_term_max_tokens: 2500
+  keep_recent_turns: 4
+  long_term_dir: .memory
+  ttl_days: 90
+  max_items: 20
+
+retrieval:
+  rag_config: config.yaml  # конфіг блоку 2 (індекс, фільтри status/access)
+  min_rerank_score: null   # поріг «не знаю» на рівні коду; підібрати: make calibrate-threshold
+
+mcp:
+  default_token: token-noc-kyiv
+
+tickets_path: data/tickets.jsonl
+
+# $ за 1M токенів за платним тарифом (оцінка). Заповнити з https://ai.google.dev/gemini-api/docs/pricing
+pricing_usd_per_1m:
+  gemini-3.5-flash-lite: {input: 0.0, output: 0.0}

@@ -1,0 +1,5 @@
+# Хто що бачить: токен клієнта -> дозволені регіони. Демо-токени (не секрети), задаються в .env агента.
+tokens:
+  token-noc-kyiv:  {group: noc-kyiv, regions: [kyiv]}
+  token-noc-lviv:  {group: noc-lviv, regions: [lviv]}
+  token-noc-all:   {group: noc-head, regions: [kyiv, lviv, odesa]}

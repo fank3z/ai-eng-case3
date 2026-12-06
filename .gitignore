@@ -1,0 +1,14 @@
+.env
+.cache/
+.models/
+index/
+index_offline/
+evals/results_offline/
+__pycache__/
+.venv/
+*.log
+
+# --- блок 3 (агент) ---
+.memory/
+data/noc.db
+data/tickets.jsonl
