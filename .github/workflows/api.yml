@@ -1,0 +1,37 @@
+name: api
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ""        # тести не ходять у мережу: модель/Redis/пошук підмінені через dependency_overrides
+      API_KEYS: "{}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-api.txt
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-api.txt
+      - name: API, guardrails, observability, failover (offline)
+        run: python -m pytest tests/gateway -q
+      - name: Секрети й артефакти не в репозиторії
+        run: |
+          test ! -f .env
+          ! git ls-files | grep -E '(^|/)(logs|\.memory)/|traces\.jsonl$|alerts\.jsonl$'
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: compose config
+        run: cp .env.example .env && docker compose config -q
+      - name: docker build
+        run: docker build -t noc-agent-api .

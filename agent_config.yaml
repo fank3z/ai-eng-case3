@@ -42,3 +42,5 @@ tickets_path: data/tickets.jsonl
 # $ за 1M токенів за платним тарифом (оцінка). Заповнити з https://ai.google.dev/gemini-api/docs/pricing
 pricing_usd_per_1m:
   gemini-3.5-flash-lite: {input: 0.0, output: 0.0}
+# кейс 4: стиснення результатів search_docs (−токени); SEARCH_OPT=0 вимикає для прогону «до»
+optimization: {enabled: true, max_chars: 500, max_top_k: 3, strip_table_rules: true, sanitize_injections: true}

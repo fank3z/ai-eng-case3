@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PROVIDER_FAULT: ${PROVIDER_FAULT:-}
+      PROVIDER_FAULT_MODELS: ${PROVIDER_FAULT_MODELS:-}
+      SEARCH_OPT: ${SEARCH_OPT:-1}
+    ports: ["8000:8000"]
+    depends_on:
+      redis: {condition: service_healthy}
+    volumes:
+      - ./logs:/app/logs                 # traces.jsonl, alerts.jsonl
+      - fastembed:/cache/fastembed       # моделі embedding/rerank не качаються при кожному старті
+      - memory:/app/.memory
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+    volumes: [redis:/data]
+volumes:
+  fastembed: {}
+  memory: {}
+  redis: {}

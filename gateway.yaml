@@ -1,0 +1,48 @@
+# Налаштування API-шару (кейс 4). Ключі й секрети — лише в .env.
+models:                       # ланцюжок failover: перша — основна
+  - {name: gemini-3.5-flash-lite, provider: gemini}
+  - {name: gemini-3.8-flash, provider: gemini}      # запасна; ⚠️ за CloudPrice депрекейт 13–14.12.2026 — перевірити перед демо
+provider:
+  timeout_s: 30               # один виклик моделі
+  min_interval_s: 7           # free tier ≈10 RPM: глобальний async-тротлінг; на платному тарифі — 0
+  retries_per_model: 1        # повтор на тій самій моделі перед переходом на запасну
+  breaker_failures: 3         # підряд невдач -> основна модель вимикається на cooldown
+  breaker_cooldown_s: 60
+request_timeout_s: 120        # весь запит через API (ліміти кроків і токенів — з agent_config.yaml)
+
+cache:
+  ttl_s: 3600                 # свіжа відповідь
+  stale_ttl_s: 86400          # копія для деградації, коли всі моделі лежать
+  version: 1                  # підняти, якщо змінилась логіка відповіді, якої немає в ключі
+
+rate_limit:
+  window_s: 60
+  default_rpm: 20
+  default_daily_tokens: 200000
+
+jobs:
+  max_questions: 20
+  ttl_s: 86400
+
+optimization:                 # крок 2: стиснення результатів search_docs (−токени на вході моделі)
+  enabled: true
+  max_chars: 500              # було 900 у CorpusSearch
+  max_top_k: 3                # модель за замовчуванням просить 4
+  strip_table_rules: true
+
+alerts:
+  provider_degraded:          # див. README → «Алерт»
+    window_s: 300
+    min_calls: 10
+    threshold: 0.3            # частка невдалих викликів основної моделі (5xx/429/timeout)
+    cooldown_s: 900
+
+# USD за 1M токенів, Gemini API paid tier. Перевірено 2026-12-07:
+# ai.google.dev/gemini-api/docs/pricing; benchlm.ai/google/api-pricing; polarison.com/pricing/gemini
+# 3.8 Flash — промо-ціна до 31.12.2026 (з 01.01.2027: 1.50 / 7.50).
+pricing_checked: "2026-12-07"
+pricing_usd_per_1m:
+  gemini-3.5-flash-lite: {input: 0.30, output: 2.50}
+  gemini-3.8-flash: {input: 0.75, output: 3.75}
+  local-embeddings: {input: 0.0, output: 0.0}     # paraphrase-multilingual-MiniLM (fastembed, CPU)
+  local-reranker: {input: 0.0, output: 0.0}       # jina-reranker-v2 (fastembed, CPU)

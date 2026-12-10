@@ -25,6 +25,8 @@ class Runtime:
     def __init__(self, cfg: dict, search=None, mcp=None):
         self.cfg = cfg
         self.search = search or CorpusSearch(cfg["retrieval"]["rag_config"], cfg["retrieval"].get("min_rerank_score"))
+        from .search_opt import maybe_compact
+        self.search = maybe_compact(self.search, cfg)
         if mcp is None:
             from .mcp_bridge import default_bridge
             mcp = default_bridge(os.getenv("NOC_MCP_TOKEN", cfg["mcp"].get("default_token")))

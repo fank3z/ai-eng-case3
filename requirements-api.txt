@@ -1,0 +1,11 @@
+# Кейс 4: API-шар (додатково до requirements.txt блоків 1–3)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+httpx>=0.27
+redis>=5.0
+prometheus-client>=0.20
+pydantic>=2.7
+pyyaml>=6
+# тести (offline)
+pytest>=8
+fakeredis>=2.23

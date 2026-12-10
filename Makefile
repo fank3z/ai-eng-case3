@@ -35,3 +35,5 @@ rag-run:               ## блок 2: повний RAG-прогін
 	$(PY) main.py all
 rag-eval:
 	$(PY) main.py eval
+
+include case4.mk
