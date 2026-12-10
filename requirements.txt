@@ -9,3 +9,4 @@ pymupdf>=1.24
 faiss-cpu>=1.8
 fastembed>=0.5
 reportlab>=4.0          # лише tools/build_corpus.py
+mcp>=1.2,<2

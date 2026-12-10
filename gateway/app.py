@@ -130,6 +130,12 @@ def create_app(settings: Settings | None = None, agent_cfg: dict | None = None) 
     app.state.settings = settings or load_settings()
     app.state.agent_cfg = agent_cfg or load_cfg(app.state.settings.agent_config)
 
+    from redis.exceptions import RedisError
+
+    @app.exception_handler(RedisError)
+    async def redis_unavailable(request, exc):
+        return JSONResponse({"detail": "Redis недоступний: ліміти й кеш не працюють. Спробуйте пізніше."}, status_code=503, headers={"Retry-After": "30"})
+
     @app.middleware("http")
     async def metrics_mw(request: Request, call_next):
         INFLIGHT.inc()

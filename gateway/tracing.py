@@ -77,8 +77,11 @@ class TraceWriter:
 
     def write(self, trace: Trace):
         line = json.dumps(mask_obj(trace.to_dict()), ensure_ascii=False)
-        with self._lock, self.path.open("a", encoding="utf-8") as f:
-            f.write(line + "\n")
+        try:
+            with self._lock, self.path.open("a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError as e:   # trace не має ламати відповідь
+            import logging; logging.getLogger("tracing").warning("trace write failed: %s", e)
 
 
 # --- підетапи пошуку (BM25 / vector / rerank) з потоку інструмента ---

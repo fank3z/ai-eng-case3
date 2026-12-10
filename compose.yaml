@@ -14,9 +14,11 @@ services:
       - ./logs:/app/logs                 # traces.jsonl, alerts.jsonl
       - fastembed:/cache/fastembed       # моделі embedding/rerank не качаються при кожному старті
       - memory:/app/.memory
+      - ./.models:/app/.models
     restart: unless-stopped
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     command: ["redis-server", "--save", "60", "1", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
