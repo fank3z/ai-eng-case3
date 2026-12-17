@@ -19,7 +19,8 @@ from .metrics import BREAKER_OPEN, FALLBACKS, PROVIDER_ERRORS, THROTTLE_WAIT, TO
 
 log = logging.getLogger("provider")
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:{method}"
-SKIP_SIG = "skip_thought_signature_validator"   # див. README → Failover: зміна моделі посеред циклу
+SKIP_SIG = "skip_thought_signature_validator"
+THINKING: dict = {}   # model -> thinkingLevel (з gateway.yaml)   # див. README → Failover: зміна моделі посеред циклу
 
 
 class ProviderError(Exception):
@@ -74,9 +75,11 @@ class GeminiAsync:
     def __init__(self, client: httpx.AsyncClient, api_key: str, timeout_s: float, schema_field="parametersJsonSchema"):
         self.client, self.key, self.timeout_s, self.schema_field = client, api_key, timeout_s, schema_field
 
-    def _body(self, system, contents, tools, mode):
+    def _body(self, system, contents, tools, mode, model=None):
         b = {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
              "generationConfig": {"temperature": 0.0}}
+        if model in THINKING:
+            b["generationConfig"]["thinkingConfig"] = {"thinkingLevel": THINKING[model]}
         if tools:
             b["tools"] = [{"functionDeclarations": [{"name": t["name"], "description": t["description"],
                                                      self.schema_field: t["schema"]} for t in tools]}]
@@ -95,7 +98,7 @@ class GeminiAsync:
     async def generate(self, model, system, contents, tools, mode="AUTO", timeout=None) -> LLMTurn:
         try:
             r = await self.client.post(URL.format(model=model, method="generateContent"),
-                                       json=self._body(system, contents, tools, mode),
+                                       json=self._body(system, contents, tools, mode, model),
                                        headers={"x-goog-api-key": self.key}, timeout=timeout or self.timeout_s)
         except httpx.TimeoutException as e:
             raise ProviderError("timeout", str(e)) from e
@@ -109,7 +112,7 @@ class GeminiAsync:
         parts, text, tin, tout, finish = [], [], 0, 0, ""
         try:
             async with self.client.stream("POST", URL.format(model=model, method="streamGenerateContent") + "?alt=sse",
-                                          json=self._body(system, contents, tools, mode),
+                                          json=self._body(system, contents, tools, mode, model),
                                           headers={"x-goog-api-key": self.key}, timeout=timeout or self.timeout_s) as r:
                 if r.status_code >= 400:
                     await r.aread()
@@ -144,6 +147,8 @@ class ProviderGateway:
     def __init__(self, backend, settings, alerts=None, clock=time.monotonic):
         self.backend, self.s, self.alerts, self.clock = backend, settings, alerts, clock
         self.models = [m["name"] for m in settings["models"]]
+        self.model_timeout = {m["name"]: m["timeout_s"] for m in settings["models"] if m.get("timeout_s")}
+        THINKING.update({m["name"]: m["thinking_level"] for m in settings["models"] if m.get("thinking_level")})
         pc = settings["provider"]
         self.retries, self.min_interval = pc["retries_per_model"], pc["min_interval_s"]
         self.breaker_failures, self.cooldown = pc["breaker_failures"], pc["breaker_cooldown_s"]
@@ -207,7 +212,7 @@ class ProviderGateway:
                     if stream_cb:
                         await stream_cb(delta)
                 try:
-                    timeout = self.s["provider"]["timeout_s"]
+                    timeout = self.model_timeout.get(model, self.s["provider"]["timeout_s"])
                     if deadline:
                         timeout = max(1.0, min(timeout, deadline - self.clock()))
                     if stream_cb is not None:

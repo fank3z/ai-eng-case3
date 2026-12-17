@@ -1,7 +1,7 @@
 # Налаштування API-шару (кейс 4). Ключі й секрети — лише в .env.
 models:                       # ланцюжок failover: перша — основна
   - {name: gemini-3.5-flash-lite, provider: gemini}
-  - {name: gemini-3.5-flash, provider: gemini}      # запасна; 3.8-flash на free tier давала 429/503/timeout (живий тест 2026-12-17)
+  - {name: gemini-3.5-flash, provider: gemini, timeout_s: 60, thinking_level: low}      # запасна; 3.8-flash на free tier давала 429/503/timeout (живий тест 2026-12-17)
 provider:
   timeout_s: 30               # один виклик моделі
   min_interval_s: 7           # free tier ≈10 RPM: глобальний async-тротлінг; на платному тарифі — 0

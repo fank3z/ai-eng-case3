@@ -72,6 +72,7 @@ async def run_agent(agent, session, question: str, provider, trace, stream_cb=No
     calls_log, models = [], []
     answer, stop = "", None
     fallback = False
+    pinned = None          # після fallback решта кроків — одразу на робочу модель
     while True:
         reason = None
         if steps >= lim["max_steps"]:
@@ -87,13 +88,15 @@ async def run_agent(agent, session, question: str, provider, trace, stream_cb=No
             msg = (f"СИСТЕМА: досягнуто {note}. Інструменти недоступні. Дай частковий результат з того, що вже знайдено, "
                    f"з джерелами, і скажи, що роботу зупинено через {note}.")
             res = await provider.call(system, contents + [{"role": "user", "parts": [{"text": msg}]}], agent.tools,
-                                      "NONE", trace, stream_cb, None)
+                                      "NONE", trace, stream_cb, None, pinned=pinned)
             tin += res.turn.input_tokens
             tout += res.turn.output_tokens
             models.append(res.model)
             answer = res.turn.text or f"Роботу зупинено: {note}."
             break
-        res = await provider.call(system, contents, agent.tools, "AUTO", trace, stream_cb, loop_deadline)
+        res = await provider.call(system, contents, agent.tools, "AUTO", trace, stream_cb, loop_deadline, pinned=pinned)
+        if res.fallback_from:
+            pinned = res.model
         fallback |= res.fallback_from is not None
         models.append(res.model)
         turn = res.turn

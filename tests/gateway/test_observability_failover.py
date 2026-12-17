@@ -128,3 +128,27 @@ def test_alert_counts_breaker_skips(make_api):
     assert real == 4, f"breaker має зупинити реальні виклики основної моделі, було {real}"
     alerts = (s.log_dir / "alerts.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(alerts) == 1
+
+
+def test_fallback_model_is_pinned_for_rest_of_request(make_api):
+    """Основна лежить: після переходу на запасну наступні кроки запиту не смикають основну знову."""
+    app, backend, provider, redis, s, cfg = make_api()
+    provider.breaker_failures = 10**6            # без breaker — перевіряємо саме закріплення в межах запиту
+    backend.fail[provider.models[0]] = "503"
+    with TestClient(app) as c:
+        d = c.post("/v1/ask", json={"question": "Що таке аварія рівня Major?"}, headers={"X-API-Key": API_KEY}).json()
+    assert d["fallback"] is True and d["usage"]["steps"] == 2
+    primary_calls = sum(x["model"] == provider.models[0] for x in backend.calls)
+    assert primary_calls == 2, f"основну смикали {primary_calls} рази (лише 1-й крок: спроба + повтор)"
+
+
+def test_model_specific_timeout_and_thinking():
+    from gateway.provider import THINKING, GeminiAsync, ProviderGateway
+    from gateway.settings import load_settings
+    s = load_settings("gateway.yaml", {})
+    pg = ProviderGateway(object(), s)
+    backup = pg.models[1]
+    assert pg.model_timeout.get(backup) == 60 and THINKING.get(backup) == "low"
+    body = GeminiAsync(None, "", 30)._body("sys", [], [], "AUTO", backup)
+    assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert "thinkingConfig" not in GeminiAsync(None, "", 30)._body("sys", [], [], "AUTO", pg.models[0])["generationConfig"]
