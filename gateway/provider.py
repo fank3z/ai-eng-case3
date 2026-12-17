@@ -188,6 +188,8 @@ class ProviderGateway:
         for model in order:
             if self.breakers[model].is_open(self.clock()) and model != order[-1]:
                 attempts.append((model, "breaker_open"))
+                if model == primary and self.alerts:      # пропуск через breaker = невдалий виклик для алерту
+                    self.alerts.observe_primary(False, "breaker_open")
                 continue
             for i in range(self.retries + 1):
                 if deadline and self.clock() > deadline:

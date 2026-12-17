@@ -115,3 +115,16 @@ def test_alert_fires_through_api_when_primary_is_down(make_api):
     alerts = [json.loads(l) for l in (s.log_dir / "alerts.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(alerts) == 1 and alerts[0]["alert"] == "provider_degraded" and alerts[0]["runbook"]
     assert 'alerts_fired_total{name="provider_degraded"}' in m
+
+
+def test_alert_counts_breaker_skips(make_api):
+    """Breaker відкритий -> основну модель не викликаємо, але для алерту це теж невдача (інакше алерт мовчить)."""
+    app, backend, provider, redis, s, cfg = make_api()
+    backend.fail[provider.models[0]] = "503"
+    with TestClient(app) as c:
+        for i in range(8):
+            c.post("/v1/ask", json={"question": f"Аварія Major варіант {i}"}, headers={"X-API-Key": API_KEY})
+    real = sum(x["model"] == provider.models[0] for x in backend.calls)
+    assert real == 4, f"breaker має зупинити реальні виклики основної моделі, було {real}"
+    alerts = (s.log_dir / "alerts.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(alerts) == 1
