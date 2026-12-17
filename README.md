@@ -58,7 +58,7 @@ flowchart LR
   L --- MEM
   L --> FO
   subgraph FO[Failover]
-    P1[Gemini 3.5 Flash-Lite] -->|5xx/429/timeout, breaker| P2[Gemini 3.8 Flash]
+    P1[Gemini 3.5 Flash-Lite] -->|5xx/429/timeout, breaker| P2[Gemini 3.5 Flash]
     P2 -->|обидві лежать| ST2[stale-кеш або 503 + Retry-After]
   end
   R --> GO[Guardrails вихід<br/>цитати · URL · PII] --> OUT[Відповідь JSON/SSE]
@@ -150,7 +150,7 @@ flowchart LR
   2. Якщо це 429, зменшити `rate_limit.default_rpm` або перейти на paid tier.
   3. Якщо 503 триває понад 30 хв, переставити запасну модель першою в `gateway.yaml → models` і повідомити користувачів.
   4. Стежити за `provider_fallback_total` і `degraded_responses_total`.
-- **Чому це вимагає дії:** fallback тримає сервіс, але запасна модель дорожча (\$0.75/\$3.75 проти \$0.30/\$2.50) і має свою квоту. Якщо нічого не зробити, через кілька годин буде або перевитрата бюджету, або 503 для всіх.
+- **Чому це вимагає дії:** fallback тримає сервіс, але запасна модель дорожча (\$1.50/\$9.00 проти \$0.30/\$2.50 — у 5 разів дорожча за input і в 3,6 раза за output) і має свою квоту. Якщо нічого не зробити, через кілька годин буде або перевитрата бюджету, або 503 для всіх.
 - **Як перевірити:** тести `test_alert_fires_through_api_when_primary_is_down` і `test_alert_fires_once_with_cooldown`. Наживо: `make demo-fault` (`PROVIDER_FAULT=503` лише для основної моделі), 10 запитів, після чого в `logs/alerts.jsonl` з'являється запис, а `alerts_fired_total` дорівнює 1.
 
 ## Failover
