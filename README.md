@@ -6,7 +6,7 @@
 
 ```bash
 cp .env.example .env              # вписати GEMINI_API_KEY і свої API_KEYS
-docker compose up --build         # або: make run   (API :8000 + Redis)
+docker compose up --build         # або: make up   (API :8000 + Redis)
 ```
 
 ```bash

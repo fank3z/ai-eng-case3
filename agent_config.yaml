@@ -7,8 +7,8 @@ llm:
   backoff_s: 8
 
 prompts:
-  system: v2
-  tools: v1
+  system: v3
+  tools: v2
 
 limits:
   max_steps: 6             # викликів LLM на один запит

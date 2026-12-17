@@ -1,0 +1,5 @@
+крок 1 n= 67 tokens_in сер. 1796
+крок 2 n= 67 tokens_in сер. 2382
+крок 3 n= 32 tokens_in сер. 2932
+крок 4 n= 17 tokens_in сер. 3468
+крок 5 n= 1 tokens_in сер. 4237

@@ -13,3 +13,7 @@ __pycache__/
 data/noc.db
 data/tickets.jsonl
 logs/
+case4_status.txt
+case4_context.txt
+case4_results.txt
+.case4_verdict

@@ -1,0 +1,2297 @@
+{
+ "label": "optimized_v2",
+ "date": "2026-12-17 17:40",
+ "runs": 3,
+ "questions": 22,
+ "pricing_checked": "2026-12-07",
+ "pricing": {
+  "gemini-3.5-flash-lite": {
+   "input": 0.3,
+   "output": 2.5
+  },
+  "gemini-3.8-flash": {
+   "input": 0.75,
+   "output": 3.75
+  },
+  "local-embeddings": {
+   "input": 0.0,
+   "output": 0.0
+  },
+  "local-reranker": {
+   "input": 0.0,
+   "output": 0.0
+  }
+ },
+ "models": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash"
+ ],
+ "cold": {
+  "question": "Холодний запит: що таке аварія рівня Major?",
+  "status": 200,
+  "ttft_ms": 26629.202109999824,
+  "e2e_ms": 26687.769850000223,
+  "stages_ms": {
+   "guard_input": 0.1,
+   "llm": 1434.6,
+   "tool": 27582.3,
+   "search:bm25": 0.5,
+   "search:embed_query": 3166.6,
+   "search:vector": 18.9,
+   "search:rerank": 24393.5,
+   "guard_output": 0.1
+  },
+  "usage": {
+   "tokens_in": 4175,
+   "tokens_out": 115,
+   "cost_usd": 0.00154,
+   "steps": 2
+  },
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "fallback": false,
+  "trace_id": "379c071f7abc44c095058419d5929c84",
+  "stop_reason": "final",
+  "answer_chars": 268
+ },
+ "summary": {
+  "n": 66,
+  "ok": 66,
+  "errors": 0,
+  "ttft_ms": {
+   "p50": 20025.0,
+   "p99": 58717.6
+  },
+  "e2e_ms": {
+   "p50": 21071.0,
+   "p99": 59307.7
+  },
+  "stages_ms": {
+   "guard_input": {
+    "p50": 0.1,
+    "p99": 0.5,
+    "mean": 0.1
+   },
+   "guard_output": {
+    "p50": 0.1,
+    "p99": 1.0,
+    "mean": 0.2
+   },
+   "llm": {
+    "p50": 4991.4,
+    "p99": 36564.0,
+    "mean": 7918.2
+   },
+   "search:bm25": {
+    "p50": 0.2,
+    "p99": 0.7,
+    "mean": 0.3
+   },
+   "search:embed_query": {
+    "p50": 14.1,
+    "p99": 55.8,
+    "mean": 17.4
+   },
+   "search:rerank": {
+    "p50": 5878.8,
+    "p99": 18024.6,
+    "mean": 9158.1
+   },
+   "search:vector": {
+    "p50": 0.4,
+    "p99": 1.0,
+    "mean": 0.5
+   },
+   "throttle": {
+    "p50": 6169.9,
+    "p99": 9026.9,
+    "mean": 5452.1
+   },
+   "tool": {
+    "p50": 5887.4,
+    "p99": 18076.7,
+    "mean": 9177.5
+   }
+  },
+  "other_ms_mean": 13.9,
+  "per_request": {
+   "tokens_in": 6557,
+   "tokens_out": 191,
+   "steps": 2.76,
+   "cost_usd": 0.002444
+  },
+  "per_1000_requests_usd": {
+   "llm": 2.444,
+   "embeddings_query": 0.0,
+   "rerank": 0.0,
+   "judge": 0.0,
+   "total": 2.444
+  },
+  "fallback_share": 0.0
+ },
+ "rows": [
+  {
+   "question": "Що вважається аварією рівня Major і який час реакції NOC?",
+   "status": 200,
+   "ttft_ms": 16849.690735999502,
+   "e2e_ms": 16898.90882599957,
+   "stages_ms": {
+    "guard_input": 0.2,
+    "throttle": 6120.6,
+    "llm": 5134.9,
+    "tool": 5627.7,
+    "search:bm25": 0.2,
+    "search:embed_query": 18.2,
+    "search:vector": 0.4,
+    "search:rerank": 5607.9,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4191,
+    "tokens_out": 106,
+    "cost_usd": 0.0015223,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "1c9f07d8c44c40168371a0d0fe924094",
+   "stop_reason": "final",
+   "answer_chars": 276,
+   "run": 1
+  },
+  {
+   "question": "Який час реакції на аварію рівня Critical?",
+   "status": 200,
+   "ttft_ms": 14458.837148999919,
+   "e2e_ms": 14459.690235999915,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6683.8,
+    "llm": 2852.4,
+    "tool": 4912.2,
+    "search:bm25": 0.1,
+    "search:embed_query": 12.7,
+    "search:vector": 0.3,
+    "search:rerank": 4898.4,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4215,
+    "tokens_out": 55,
+    "cost_usd": 0.001402,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "7595e1713ca84ef8898d0b711528e767",
+   "stop_reason": "final",
+   "answer_chars": 110,
+   "run": 1
+  },
+  {
+   "question": "Які дії інженера при аварії живлення на сайті?",
+   "status": 200,
+   "ttft_ms": 13626.56229500044,
+   "e2e_ms": 14063.961988999836,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 5517.1,
+    "llm": 3495.8,
+    "tool": 5038.4,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.5,
+    "search:vector": 0.3,
+    "search:rerank": 5023.8,
+    "guard_output": 0.4
+   },
+   "usage": {
+    "tokens_in": 4288,
+    "tokens_out": 270,
+    "cost_usd": 0.0019614,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "11c14c5675cb499893a29baf5699fee5",
+   "stop_reason": "final",
+   "answer_chars": 744,
+   "run": 1
+  },
+  {
+   "question": "Як класифікувати аварію, якщо не працює одна сота?",
+   "status": 200,
+   "ttft_ms": 15207.094914000663,
+   "e2e_ms": 15207.914781,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6942.0,
+    "llm": 3433.0,
+    "tool": 4819.0,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.6,
+    "search:vector": 0.3,
+    "search:rerank": 4804.3,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4236,
+    "tokens_out": 84,
+    "cost_usd": 0.0014808,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "5bde3dc4e7c14997ae048a9c8b9196e9",
+   "stop_reason": "final",
+   "answer_chars": 168,
+   "run": 1
+  },
+  {
+   "question": "Що робити при спрацюванні аварії перегріву шафи?",
+   "status": 200,
+   "ttft_ms": 24861.529033000807,
+   "e2e_ms": 25245.192753000083,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4434.5,
+    "llm": 10426.7,
+    "tool": 10372.7,
+    "search:bm25": 0.4,
+    "search:embed_query": 25.4,
+    "search:vector": 0.6,
+    "search:rerank": 10345.3,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 7072,
+    "tokens_out": 275,
+    "cost_usd": 0.0028091,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "506f5d63f8ff468089a3bb885c42594d",
+   "stop_reason": "final",
+   "answer_chars": 745,
+   "run": 1
+  },
+  {
+   "question": "Як діяти при втраті транспорту на сайті?",
+   "status": 200,
+   "ttft_ms": 20874.42521000048,
+   "e2e_ms": 21390.489336000428,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7700.1,
+    "llm": 2716.4,
+    "tool": 10960.5,
+    "search:bm25": 0.3,
+    "search:embed_query": 24.6,
+    "search:vector": 0.6,
+    "search:rerank": 10933.4,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 7362,
+    "tokens_out": 358,
+    "cost_usd": 0.0031036,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "95aec016b7614476b6cafb000ca6899e",
+   "stop_reason": "final",
+   "answer_chars": 1025,
+   "run": 1
+  },
+  {
+   "question": "Хто відповідає за виїзд на сайт у нічний час?",
+   "status": 200,
+   "ttft_ms": 28383.153998000125,
+   "e2e_ms": 28384.189596000397,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6467.4,
+    "llm": 5971.0,
+    "tool": 15928.5,
+    "search:bm25": 0.8,
+    "search:embed_query": 42.4,
+    "search:vector": 0.9,
+    "search:rerank": 15881.7,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10720,
+    "tokens_out": 113,
+    "cost_usd": 0.0034985,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "ea754e6dfaed41c2a9d601e4405aa909",
+   "stop_reason": "final",
+   "answer_chars": 103,
+   "run": 1
+  },
+  {
+   "question": "Які кроки перевірки перед заміною RRU?",
+   "status": 200,
+   "ttft_ms": 15395.057468000232,
+   "e2e_ms": 17674.815784000202,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 5452.8,
+    "llm": 6611.0,
+    "tool": 5535.2,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.7,
+    "search:vector": 0.3,
+    "search:rerank": 5520.6,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4137,
+    "tokens_out": 170,
+    "cost_usd": 0.0016661,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "7c5d431e2afe46e4a0ea17786471b49a",
+   "stop_reason": "final",
+   "answer_chars": 478,
+   "run": 1
+  },
+  {
+   "question": "Як ескалювати аварію, якщо SLA порушується?",
+   "status": 200,
+   "ttft_ms": 56691.00874299966,
+   "e2e_ms": 57125.72212000032,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 5301.2,
+    "llm": 36551.6,
+    "tool": 15252.9,
+    "search:bm25": 0.3,
+    "search:embed_query": 40.4,
+    "search:vector": 0.9,
+    "search:rerank": 15209.7,
+    "guard_output": 1.8
+   },
+   "usage": {
+    "tokens_in": 10333,
+    "tokens_out": 332,
+    "cost_usd": 0.0039299,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "5a56d82a1f3c46a7baee0b535f923419",
+   "stop_reason": "final",
+   "answer_chars": 771,
+   "run": 1
+  },
+  {
+   "question": "Які аварії можна закривати без виїзду?",
+   "status": 200,
+   "ttft_ms": 12751.117470000281,
+   "e2e_ms": 12880.35593099994,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6420.8,
+    "llm": 1480.0,
+    "tool": 4958.1,
+    "search:bm25": 0.2,
+    "search:embed_query": 14.2,
+    "search:vector": 0.3,
+    "search:rerank": 4942.6,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4148,
+    "tokens_out": 107,
+    "cost_usd": 0.0015119,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "b5276b3187f34ec284f9c255c85f9d3d",
+   "stop_reason": "final",
+   "answer_chars": 231,
+   "run": 1
+  },
+  {
+   "question": "Як перевірити стан акумуляторів на сайті?",
+   "status": 200,
+   "ttft_ms": 24487.20992500057,
+   "e2e_ms": 24783.9002540004,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 7640.8,
+    "llm": 7090.1,
+    "tool": 10039.8,
+    "search:bm25": 0.3,
+    "search:embed_query": 28.6,
+    "search:vector": 0.6,
+    "search:rerank": 10009.1,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 7257,
+    "tokens_out": 234,
+    "cost_usd": 0.0027621,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "fed28c689497483285e567256280f576",
+   "stop_reason": "final",
+   "answer_chars": 554,
+   "run": 1
+  },
+  {
+   "question": "Що робити при аварії VSWR?",
+   "status": 200,
+   "ttft_ms": 13569.668066000304,
+   "e2e_ms": 14313.316300000224,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7209.9,
+    "llm": 1983.1,
+    "tool": 5109.8,
+    "search:bm25": 0.1,
+    "search:embed_query": 12.8,
+    "search:vector": 0.3,
+    "search:rerank": 5095.9,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 4169,
+    "tokens_out": 320,
+    "cost_usd": 0.0020507,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "236c30709fe54d789de7c79abb91bd0e",
+   "stop_reason": "final",
+   "answer_chars": 814,
+   "run": 1
+  },
+  {
+   "question": "Який порядок дій при аварії GPS-синхронізації?",
+   "status": 200,
+   "ttft_ms": 14193.669830000545,
+   "e2e_ms": 14751.877224000054,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 5610.7,
+    "llm": 4101.0,
+    "tool": 5027.8,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.1,
+    "search:vector": 0.3,
+    "search:rerank": 5013.3,
+    "guard_output": 0.4
+   },
+   "usage": {
+    "tokens_in": 4263,
+    "tokens_out": 346,
+    "cost_usd": 0.0021439,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "7a024dfe575c4fe79ea70e630d79671c",
+   "stop_reason": "final",
+   "answer_chars": 865,
+   "run": 1
+  },
+  {
+   "question": "Як оформити плановий вихід з ладу сайту на роботи?",
+   "status": 200,
+   "ttft_ms": 20196.978384999966,
+   "e2e_ms": 20940.17646300017,
+   "stages_ms": {
+    "guard_input": 0.5,
+    "throttle": 8844.9,
+    "llm": 2365.7,
+    "tool": 9716.1,
+    "search:bm25": 0.4,
+    "search:embed_query": 28.3,
+    "search:vector": 0.6,
+    "search:rerank": 9685.6,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 7032,
+    "tokens_out": 149,
+    "cost_usd": 0.0024821,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "2a3060ec584844159d726943e041f8f3",
+   "stop_reason": "final",
+   "answer_chars": 303,
+   "run": 1
+  },
+  {
+   "question": "Що робити, якщо аварія повторюється кілька разів на добу?",
+   "status": 200,
+   "ttft_ms": 25426.351830000385,
+   "e2e_ms": 25533.71151800002,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6873.7,
+    "llm": 13235.3,
+    "tool": 5413.7,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.6,
+    "search:vector": 0.3,
+    "search:rerank": 5398.9,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4161,
+    "tokens_out": 108,
+    "cost_usd": 0.0015183,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "f7a46bc2dc674d62af50ab951c38945e",
+   "stop_reason": "final",
+   "answer_chars": 254,
+   "run": 1
+  },
+  {
+   "question": "Які вимоги до опису тікета?",
+   "status": 200,
+   "ttft_ms": 10490.517669999463,
+   "e2e_ms": 10623.547678999785,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "llm": 4306.1,
+    "tool": 4898.8,
+    "search:bm25": 0.1,
+    "search:embed_query": 13.1,
+    "search:vector": 0.3,
+    "search:rerank": 4884.8,
+    "throttle": 1408.9,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4108,
+    "tokens_out": 134,
+    "cost_usd": 0.0015674,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "f9a9dd4f0d944b7789040482522e3f8d",
+   "stop_reason": "final",
+   "answer_chars": 310,
+   "run": 1
+  },
+  {
+   "question": "Як визначити пріоритет для сайту категорії VIP?",
+   "status": 200,
+   "ttft_ms": 31975.525545999517,
+   "e2e_ms": 31976.579303999642,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4467.7,
+    "llm": 11691.8,
+    "tool": 15805.5,
+    "search:bm25": 0.5,
+    "search:embed_query": 40.8,
+    "search:vector": 0.9,
+    "search:rerank": 15761.7,
+    "guard_output": 0.0
+   },
+   "usage": {
+    "tokens_in": 10632,
+    "tokens_out": 72,
+    "cost_usd": 0.0033696,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "1e37ff83b331418cb21181675b791458",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 1
+  },
+  {
+   "question": "Хто погоджує роботи на сайті в години пікового навантаження?",
+   "status": 200,
+   "ttft_ms": 25033.1132299998,
+   "e2e_ms": 25035.044731999733,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6399.7,
+    "llm": 2427.2,
+    "tool": 16194.2,
+    "search:bm25": 0.6,
+    "search:embed_query": 54.3,
+    "search:vector": 1.0,
+    "search:rerank": 16136.0,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10398,
+    "tokens_out": 84,
+    "cost_usd": 0.0033294,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "54a328fb79184fcb9f3868bf8dbdb197",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 1
+  },
+  {
+   "question": "Як діяти при спрацюванні датчика дверей шафи?",
+   "status": 200,
+   "ttft_ms": 22579.3922189996,
+   "e2e_ms": 22969.23238399995,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7068.0,
+    "llm": 5195.1,
+    "tool": 10693.7,
+    "search:bm25": 0.2,
+    "search:embed_query": 23.5,
+    "search:vector": 0.6,
+    "search:rerank": 10668.2,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 7087,
+    "tokens_out": 122,
+    "cost_usd": 0.0024311,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "796483d4be6c422eb67bf3a9fb26829a",
+   "stop_reason": "final",
+   "answer_chars": 269,
+   "run": 1
+  },
+  {
+   "question": "Що робити при низькій напрузі на вводі живлення?",
+   "status": 200,
+   "ttft_ms": 62481.26819299978,
+   "e2e_ms": 63359.898384999724,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6435.8,
+    "llm": 36586.9,
+    "tool": 20314.2,
+    "search:bm25": 0.7,
+    "search:embed_query": 58.6,
+    "search:vector": 1.1,
+    "search:rerank": 20250.9,
+    "guard_output": 0.6
+   },
+   "usage": {
+    "tokens_in": 15013,
+    "tokens_out": 601,
+    "cost_usd": 0.0060064,
+    "steps": 5
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "27ded1b313504b249c8c69e20477621c",
+   "stop_reason": "final",
+   "answer_chars": 1374,
+   "run": 1
+  },
+  {
+   "question": "Які дані додати в тікет при аварії транспорту?",
+   "status": 200,
+   "ttft_ms": 37240.062004999345,
+   "e2e_ms": 37369.79186099961,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4320.1,
+    "llm": 22786.8,
+    "tool": 10244.5,
+    "search:bm25": 0.4,
+    "search:embed_query": 29.8,
+    "search:vector": 0.7,
+    "search:rerank": 10212.6,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 7000,
+    "tokens_out": 151,
+    "cost_usd": 0.0024775,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "1451243039e048ac906ae37b103c4717",
+   "stop_reason": "final",
+   "answer_chars": 285,
+   "run": 1
+  },
+  {
+   "question": "Що таке аварія рівня Minor?",
+   "status": 200,
+   "ttft_ms": 29449.043380999683,
+   "e2e_ms": 29502.095119999467,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 3518.6,
+    "llm": 20049.9,
+    "tool": 5921.2,
+    "search:bm25": 0.1,
+    "search:embed_query": 14.7,
+    "search:vector": 0.3,
+    "search:rerank": 5905.1,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4128,
+    "tokens_out": 90,
+    "cost_usd": 0.0014634,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "8e5aec92000b428b9c2dbec233d2b8bc",
+   "stop_reason": "final",
+   "answer_chars": 230,
+   "run": 1
+  },
+  {
+   "question": "Що вважається аварією рівня Major і який час реакції NOC?",
+   "status": 200,
+   "ttft_ms": 7873.211541000273,
+   "e2e_ms": 7934.055413000351,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 2537.3,
+    "tool": 4936.0,
+    "search:bm25": 0.2,
+    "search:embed_query": 14.4,
+    "search:vector": 0.3,
+    "search:rerank": 4920.1,
+    "throttle": 449.4,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4259,
+    "tokens_out": 94,
+    "cost_usd": 0.0015127,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "1a60958449bf4dd6af103a15aa429861",
+   "stop_reason": "final",
+   "answer_chars": 210,
+   "run": 2
+  },
+  {
+   "question": "Який час реакції на аварію рівня Critical?",
+   "status": 200,
+   "ttft_ms": 13797.680251000202,
+   "e2e_ms": 13798.35489800007,
+   "stages_ms": {
+    "guard_input": 0.2,
+    "throttle": 7241.7,
+    "llm": 1496.8,
+    "tool": 5049.9,
+    "search:bm25": 0.2,
+    "search:embed_query": 15.3,
+    "search:vector": 0.3,
+    "search:rerank": 5033.4,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4214,
+    "tokens_out": 54,
+    "cost_usd": 0.0013992,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "e42547fa8037455fb109bc50ae05f537",
+   "stop_reason": "final",
+   "answer_chars": 110,
+   "run": 2
+  },
+  {
+   "question": "Які дії інженера при аварії живлення на сайті?",
+   "status": 200,
+   "ttft_ms": 19266.603559000032,
+   "e2e_ms": 19661.506114000076,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6267.6,
+    "llm": 8307.9,
+    "tool": 5075.0,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.2,
+    "search:vector": 0.3,
+    "search:rerank": 5073.6,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 4288,
+    "tokens_out": 259,
+    "cost_usd": 0.0019339,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "ce21be8de20348938b29b14f90af2e5e",
+   "stop_reason": "final",
+   "answer_chars": 714,
+   "run": 2
+  },
+  {
+   "question": "Як класифікувати аварію, якщо не працює одна сота?",
+   "status": 200,
+   "ttft_ms": 11575.663126000109,
+   "e2e_ms": 11577.251810000234,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4917.5,
+    "llm": 1720.2,
+    "tool": 4928.6,
+    "search:bm25": 0.2,
+    "search:embed_query": 16.1,
+    "search:vector": 0.3,
+    "search:rerank": 4911.4,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4195,
+    "tokens_out": 78,
+    "cost_usd": 0.0014535,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "265d8fa787c9455a87d271c8ee128ce8",
+   "stop_reason": "final",
+   "answer_chars": 151,
+   "run": 2
+  },
+  {
+   "question": "Що робити при спрацюванні аварії перегріву шафи?",
+   "status": 200,
+   "ttft_ms": 22494.865032000234,
+   "e2e_ms": 22756.492677000097,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7545.3,
+    "llm": 4717.0,
+    "tool": 10480.6,
+    "search:bm25": 0.3,
+    "search:embed_query": 0.2,
+    "search:vector": 0.5,
+    "search:rerank": 10478.0,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 7072,
+    "tokens_out": 259,
+    "cost_usd": 0.0027691,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "9f1fe9d696fe4d30a2acc807d2de106f",
+   "stop_reason": "final",
+   "answer_chars": 721,
+   "run": 2
+  },
+  {
+   "question": "Як діяти при втраті транспорту на сайті?",
+   "status": 200,
+   "ttft_ms": 20674.227853999582,
+   "e2e_ms": 21201.908084000024,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7498.7,
+    "llm": 3353.0,
+    "tool": 10337.2,
+    "search:bm25": 0.4,
+    "search:embed_query": 30.2,
+    "search:vector": 0.6,
+    "search:rerank": 10304.5,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 7325,
+    "tokens_out": 362,
+    "cost_usd": 0.0031025,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "2e8cab1e6aba4147b3a9f685cede240d",
+   "stop_reason": "final",
+   "answer_chars": 1024,
+   "run": 2
+  },
+  {
+   "question": "Хто відповідає за виїзд на сайт у нічний час?",
+   "status": 200,
+   "ttft_ms": 38626.95586600057,
+   "e2e_ms": 38628.01932900038,
+   "stages_ms": {
+    "guard_input": 0.2,
+    "throttle": 6205.7,
+    "llm": 16624.9,
+    "tool": 15785.3,
+    "search:bm25": 0.6,
+    "search:embed_query": 26.4,
+    "search:vector": 0.7,
+    "search:rerank": 15755.5,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10634,
+    "tokens_out": 94,
+    "cost_usd": 0.0034252,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "21c710591fc24cb9ab2ee9165295b704",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 2
+  },
+  {
+   "question": "Які кроки перевірки перед заміною RRU?",
+   "status": 200,
+   "ttft_ms": 13996.562203999929,
+   "e2e_ms": 14268.689973000619,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6152.6,
+    "llm": 2649.6,
+    "tool": 5456.2,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5454.8,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4137,
+    "tokens_out": 179,
+    "cost_usd": 0.0016886,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "55d2c793f9b34d87a072c3622b1455bf",
+   "stop_reason": "final",
+   "answer_chars": 513,
+   "run": 2
+  },
+  {
+   "question": "Як ескалювати аварію, якщо SLA порушується?",
+   "status": 200,
+   "ttft_ms": 19853.094899000098,
+   "e2e_ms": 23138.991701000123,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 5863.2,
+    "llm": 7168.3,
+    "tool": 10093.6,
+    "search:bm25": 0.3,
+    "search:embed_query": 16.7,
+    "search:vector": 0.6,
+    "search:rerank": 10074.6,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 7003,
+    "tokens_out": 323,
+    "cost_usd": 0.0029084,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "c65d8533447b4b36a6b5b0a116f03ccb",
+   "stop_reason": "final",
+   "answer_chars": 810,
+   "run": 2
+  },
+  {
+   "question": "Які аварії можна закривати без виїзду?",
+   "status": 200,
+   "ttft_ms": 12544.93261800053,
+   "e2e_ms": 12721.204751000187,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 2980.5,
+    "llm": 4664.6,
+    "tool": 5064.3,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.3,
+    "search:vector": 0.3,
+    "search:rerank": 5050.1,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4131,
+    "tokens_out": 125,
+    "cost_usd": 0.0015518,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "45d527134653449cb0834975512002e8",
+   "stop_reason": "final",
+   "answer_chars": 281,
+   "run": 2
+  },
+  {
+   "question": "Як перевірити стан акумуляторів на сайті?",
+   "status": 200,
+   "ttft_ms": 21086.27100099966,
+   "e2e_ms": 21520.8247999999,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7059.6,
+    "llm": 3800.6,
+    "tool": 10641.5,
+    "search:bm25": 0.3,
+    "search:embed_query": 14.3,
+    "search:vector": 0.5,
+    "search:rerank": 10624.9,
+    "guard_output": 0.6
+   },
+   "usage": {
+    "tokens_in": 7312,
+    "tokens_out": 314,
+    "cost_usd": 0.0029786,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "8f4d20549e8040a59caa8a167349880e",
+   "stop_reason": "final",
+   "answer_chars": 782,
+   "run": 2
+  },
+  {
+   "question": "Що робити при аварії VSWR?",
+   "status": 200,
+   "ttft_ms": 15684.867958000723,
+   "e2e_ms": 16277.258271999926,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6369.5,
+    "llm": 4848.0,
+    "tool": 5044.7,
+    "search:bm25": 0.1,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5043.6,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4169,
+    "tokens_out": 339,
+    "cost_usd": 0.0020982,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "057d5deb6b73470fb66395c914694c17",
+   "stop_reason": "final",
+   "answer_chars": 872,
+   "run": 2
+  },
+  {
+   "question": "Який порядок дій при аварії GPS-синхронізації?",
+   "status": 200,
+   "ttft_ms": 10809.535176000281,
+   "e2e_ms": 11133.403845999965,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4204.3,
+    "llm": 1742.0,
+    "tool": 5175.6,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.2,
+    "search:vector": 0.4,
+    "search:rerank": 5174.1,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4263,
+    "tokens_out": 222,
+    "cost_usd": 0.0018339,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "a92b4042a3da41858b009e68fa512855",
+   "stop_reason": "final",
+   "answer_chars": 529,
+   "run": 2
+  },
+  {
+   "question": "Як оформити плановий вихід з ладу сайту на роботи?",
+   "status": 200,
+   "ttft_ms": 24657.43894499974,
+   "e2e_ms": 24954.982199999904,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6123.5,
+    "llm": 9083.9,
+    "tool": 9735.7,
+    "search:bm25": 0.4,
+    "search:embed_query": 13.9,
+    "search:vector": 0.6,
+    "search:rerank": 9719.6,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 7042,
+    "tokens_out": 217,
+    "cost_usd": 0.0026551,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "35df9d07dfb04d388d075c235ebd4b8a",
+   "stop_reason": "final",
+   "answer_chars": 541,
+   "run": 2
+  },
+  {
+   "question": "Що робити, якщо аварія повторюється кілька разів на добу?",
+   "status": 200,
+   "ttft_ms": 11557.862633000695,
+   "e2e_ms": 11736.695338000573,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4487.8,
+    "llm": 1767.8,
+    "tool": 5470.9,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5469.7,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4161,
+    "tokens_out": 170,
+    "cost_usd": 0.0016733,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "0437be6ba58247cf979fa6f55e29abe2",
+   "stop_reason": "final",
+   "answer_chars": 422,
+   "run": 2
+  },
+  {
+   "question": "Які вимоги до опису тікета?",
+   "status": 200,
+   "ttft_ms": 13603.202162999878,
+   "e2e_ms": 13741.364008000346,
+   "stages_ms": {
+    "guard_input": 0.2,
+    "throttle": 7504.6,
+    "llm": 1342.8,
+    "tool": 4882.4,
+    "search:bm25": 0.1,
+    "search:embed_query": 0.2,
+    "search:vector": 0.4,
+    "search:rerank": 4881.1,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4108,
+    "tokens_out": 129,
+    "cost_usd": 0.0015549,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "0b4476f4778945c48548b72604843d72",
+   "stop_reason": "final",
+   "answer_chars": 300,
+   "run": 2
+  },
+  {
+   "question": "Як визначити пріоритет для сайту категорії VIP?",
+   "status": 200,
+   "ttft_ms": 31075.61735099989,
+   "e2e_ms": 31077.093160000004,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7625.4,
+    "llm": 6982.9,
+    "tool": 16456.6,
+    "search:bm25": 0.5,
+    "search:embed_query": 25.6,
+    "search:vector": 0.9,
+    "search:rerank": 16427.8,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10695,
+    "tokens_out": 88,
+    "cost_usd": 0.0034285,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "a78028f72674462998bfc5f2101084e7",
+   "stop_reason": "final",
+   "answer_chars": 80,
+   "run": 2
+  },
+  {
+   "question": "Хто погоджує роботи на сайті в години пікового навантаження?",
+   "status": 200,
+   "ttft_ms": 28168.552271999943,
+   "e2e_ms": 28171.289367999634,
+   "stages_ms": {
+    "guard_input": 0.2,
+    "throttle": 9364.9,
+    "llm": 2515.0,
+    "tool": 16273.9,
+    "search:bm25": 0.5,
+    "search:embed_query": 30.4,
+    "search:vector": 0.9,
+    "search:rerank": 16240.1,
+    "guard_output": 0.0
+   },
+   "usage": {
+    "tokens_in": 10425,
+    "tokens_out": 82,
+    "cost_usd": 0.0033325,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "7e40783a235647f5a07784fa1da37d9d",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 2
+  },
+  {
+   "question": "Як діяти при спрацюванні датчика дверей шафи?",
+   "status": 200,
+   "ttft_ms": 36326.507591000336,
+   "e2e_ms": 36562.425285000245,
+   "stages_ms": {
+    "guard_input": 0.3,
+    "throttle": 6213.6,
+    "llm": 19855.2,
+    "tool": 10478.7,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.3,
+    "search:vector": 0.5,
+    "search:rerank": 10476.3,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 7087,
+    "tokens_out": 173,
+    "cost_usd": 0.0025586,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "663e4984d1f04bd38fc5d3eed1a08044",
+   "stop_reason": "final",
+   "answer_chars": 457,
+   "run": 2
+  },
+  {
+   "question": "Що робити при низькій напрузі на вводі живлення?",
+   "status": 200,
+   "ttft_ms": 35075.17222200022,
+   "e2e_ms": 35518.69838699986,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7799.6,
+    "llm": 10835.0,
+    "tool": 16871.9,
+    "search:bm25": 0.5,
+    "search:embed_query": 43.0,
+    "search:vector": 0.8,
+    "search:rerank": 16825.9,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 10379,
+    "tokens_out": 383,
+    "cost_usd": 0.0040712,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "cce600d4a8f24c90ae739b459ff29bdd",
+   "stop_reason": "final",
+   "answer_chars": 855,
+   "run": 2
+  },
+  {
+   "question": "Які дані додати в тікет при аварії транспорту?",
+   "status": 200,
+   "ttft_ms": 21929.17172899979,
+   "e2e_ms": 21929.85423099981,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 3897.7,
+    "tool": 15101.6,
+    "search:bm25": 0.6,
+    "search:embed_query": 44.6,
+    "search:vector": 0.8,
+    "search:rerank": 15053.8,
+    "throttle": 2912.5,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10232,
+    "tokens_out": 79,
+    "cost_usd": 0.0032671,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "4cc87136114949348d9cd4458da7c8cd",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 2
+  },
+  {
+   "question": "Що таке аварія рівня Minor?",
+   "status": 200,
+   "ttft_ms": 15534.79832100038,
+   "e2e_ms": 15588.266923000447,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6073.7,
+    "llm": 3649.0,
+    "tool": 5853.6,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5852.5,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4128,
+    "tokens_out": 88,
+    "cost_usd": 0.0014584,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "d0c001144a1f466e893e840ba2d22038",
+   "stop_reason": "final",
+   "answer_chars": 208,
+   "run": 2
+  },
+  {
+   "question": "Що вважається аварією рівня Major і який час реакції NOC?",
+   "status": 200,
+   "ttft_ms": 12637.619162000192,
+   "e2e_ms": 12693.934693000301,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6151.7,
+    "llm": 1600.0,
+    "tool": 4931.0,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.2,
+    "search:vector": 0.4,
+    "search:rerank": 4929.5,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4259,
+    "tokens_out": 94,
+    "cost_usd": 0.0015127,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "a3c3a4432ab84f7f8a2804ea061554af",
+   "stop_reason": "final",
+   "answer_chars": 210,
+   "run": 3
+  },
+  {
+   "question": "Який час реакції на аварію рівня Critical?",
+   "status": 200,
+   "ttft_ms": 18206.25285099959,
+   "e2e_ms": 18207.338463999804,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 7521.3,
+    "llm": 5737.6,
+    "tool": 4936.6,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 4935.1,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4214,
+    "tokens_out": 54,
+    "cost_usd": 0.0013992,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "437847cf225f42f48287886b93a16c3f",
+   "stop_reason": "final",
+   "answer_chars": 110,
+   "run": 3
+  },
+  {
+   "question": "Які дії інженера при аварії живлення на сайті?",
+   "status": 200,
+   "ttft_ms": 10271.749778999947,
+   "e2e_ms": 10663.260457999968,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 1747.3,
+    "llm": 3931.1,
+    "tool": 4974.1,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.2,
+    "search:vector": 0.3,
+    "search:rerank": 4972.8,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4288,
+    "tokens_out": 266,
+    "cost_usd": 0.0019514,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "702b77439a0f4a4d915ed345c8cbfbd9",
+   "stop_reason": "final",
+   "answer_chars": 729,
+   "run": 3
+  },
+  {
+   "question": "Як класифікувати аварію, якщо не працює одна сота?",
+   "status": 200,
+   "ttft_ms": 14377.443499000037,
+   "e2e_ms": 14378.25619099931,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 7109.2,
+    "llm": 2416.7,
+    "tool": 4842.4,
+    "search:bm25": 0.2,
+    "search:embed_query": 12.9,
+    "search:vector": 0.2,
+    "search:rerank": 4828.2,
+    "guard_output": 0.0
+   },
+   "usage": {
+    "tokens_in": 4167,
+    "tokens_out": 80,
+    "cost_usd": 0.0014501,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "f15b654bab8d41299cc5b998837641a2",
+   "stop_reason": "final",
+   "answer_chars": 151,
+   "run": 3
+  },
+  {
+   "question": "Що робити при спрацюванні аварії перегріву шафи?",
+   "status": 200,
+   "ttft_ms": 32449.171254000248,
+   "e2e_ms": 33094.595632000164,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 6255.4,
+    "llm": 10895.2,
+    "tool": 15930.9,
+    "search:bm25": 0.5,
+    "search:embed_query": 28.2,
+    "search:vector": 0.8,
+    "search:rerank": 15899.4,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 10563,
+    "tokens_out": 198,
+    "cost_usd": 0.0036639,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "4af60c335b584747abba4fabaf503a2d",
+   "stop_reason": "final",
+   "answer_chars": 391,
+   "run": 3
+  },
+  {
+   "question": "Як діяти при втраті транспорту на сайті?",
+   "status": 200,
+   "ttft_ms": 30557.990794000034,
+   "e2e_ms": 31032.856830000128,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 6700.5,
+    "llm": 14158.1,
+    "tool": 10160.4,
+    "search:bm25": 0.3,
+    "search:embed_query": 14.7,
+    "search:vector": 0.6,
+    "search:rerank": 10142.8,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 7366,
+    "tokens_out": 351,
+    "cost_usd": 0.0030873,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "8eadcbd713834b28a9d94e9a368ad2a6",
+   "stop_reason": "final",
+   "answer_chars": 974,
+   "run": 3
+  },
+  {
+   "question": "Хто відповідає за виїзд на сайт у нічний час?",
+   "status": 200,
+   "ttft_ms": 24422.065584000848,
+   "e2e_ms": 24422.932123000464,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 6995.0,
+    "tool": 15885.3,
+    "search:bm25": 0.6,
+    "search:embed_query": 13.0,
+    "search:vector": 0.8,
+    "search:rerank": 15869.2,
+    "throttle": 1524.3,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10650,
+    "tokens_out": 94,
+    "cost_usd": 0.00343,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "9b230fc7b4a54402a55bea1b7abe0a5d",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 3
+  },
+  {
+   "question": "Які кроки перевірки перед заміною RRU?",
+   "status": 200,
+   "ttft_ms": 15600.686466000298,
+   "e2e_ms": 15807.401642000514,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 6883.8,
+    "llm": 3402.0,
+    "tool": 5509.8,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5508.5,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 4137,
+    "tokens_out": 175,
+    "cost_usd": 0.0016786,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "43f80c2c2be94a8c8bc07c14d03d0750",
+   "stop_reason": "final",
+   "answer_chars": 506,
+   "run": 3
+  },
+  {
+   "question": "Як ескалювати аварію, якщо SLA порушується?",
+   "status": 200,
+   "ttft_ms": 31739.358766000805,
+   "e2e_ms": 32249.09141900025,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 6369.7,
+    "llm": 15030.4,
+    "tool": 10836.0,
+    "search:bm25": 0.3,
+    "search:embed_query": 28.8,
+    "search:vector": 0.6,
+    "search:rerank": 10805.0,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 7090,
+    "tokens_out": 379,
+    "cost_usd": 0.0030745,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "69f14354834a4a5390975a7cb9511396",
+   "stop_reason": "final",
+   "answer_chars": 965,
+   "run": 3
+  },
+  {
+   "question": "Які аварії можна закривати без виїзду?",
+   "status": 200,
+   "ttft_ms": 8948.123045000102,
+   "e2e_ms": 9026.772027999868,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 2518.3,
+    "tool": 5208.4,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.4,
+    "search:vector": 0.3,
+    "search:rerank": 5194.0,
+    "throttle": 1289.9,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4148,
+    "tokens_out": 90,
+    "cost_usd": 0.0014694,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "bbaf9a43f4944e60bee5c75477fe107a",
+   "stop_reason": "final",
+   "answer_chars": 186,
+   "run": 3
+  },
+  {
+   "question": "Як перевірити стан акумуляторів на сайті?",
+   "status": 200,
+   "ttft_ms": 23378.104852999968,
+   "e2e_ms": 32554.471171999467,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4970.2,
+    "llm": 17679.0,
+    "tool": 9891.0,
+    "search:bm25": 0.5,
+    "search:embed_query": 0.3,
+    "search:vector": 0.6,
+    "search:rerank": 9888.3,
+    "guard_output": 0.2
+   },
+   "usage": {
+    "tokens_in": 7257,
+    "tokens_out": 274,
+    "cost_usd": 0.0028621,
+    "steps": 3
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "209098f6d67240708c912bb3e8806216",
+   "stop_reason": "final",
+   "answer_chars": 672,
+   "run": 3
+  },
+  {
+   "question": "Що робити при аварії VSWR?",
+   "status": 200,
+   "ttft_ms": 7596.463492000112,
+   "e2e_ms": 8211.930860999928,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "llm": 1714.4,
+    "tool": 5119.9,
+    "search:bm25": 0.1,
+    "search:embed_query": 0.2,
+    "search:vector": 0.3,
+    "search:rerank": 5118.7,
+    "throttle": 1367.1,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 4169,
+    "tokens_out": 337,
+    "cost_usd": 0.0020932,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "037a184ea93d4394b309e6cf3094aa16",
+   "stop_reason": "final",
+   "answer_chars": 865,
+   "run": 3
+  },
+  {
+   "question": "Який порядок дій при аварії GPS-синхронізації?",
+   "status": 200,
+   "ttft_ms": 13430.922534000274,
+   "e2e_ms": 13754.529578999609,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 5899.3,
+    "llm": 2725.0,
+    "tool": 5119.7,
+    "search:bm25": 0.2,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5118.4,
+    "guard_output": 0.3
+   },
+   "usage": {
+    "tokens_in": 4263,
+    "tokens_out": 227,
+    "cost_usd": 0.0018464,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "0231621efa794831bbd7984bd6d035e8",
+   "stop_reason": "final",
+   "answer_chars": 542,
+   "run": 3
+  },
+  {
+   "question": "Як оформити плановий вихід з ладу сайту на роботи?",
+   "status": 200,
+   "ttft_ms": 18097.751188000075,
+   "e2e_ms": 18679.664457999934,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 7495.0,
+    "llm": 6292.2,
+    "tool": 4881.2,
+    "search:bm25": 0.2,
+    "search:embed_query": 14.1,
+    "search:vector": 0.2,
+    "search:rerank": 4865.9,
+    "guard_output": 0.4
+   },
+   "usage": {
+    "tokens_in": 4146,
+    "tokens_out": 332,
+    "cost_usd": 0.0020738,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "9dea48b227bd44b2a7c59c4c95c13197",
+   "stop_reason": "final",
+   "answer_chars": 951,
+   "run": 3
+  },
+  {
+   "question": "Що робити, якщо аварія повторюється кілька разів на добу?",
+   "status": 200,
+   "ttft_ms": 14805.586302999473,
+   "e2e_ms": 14853.579998999521,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 1351.9,
+    "llm": 8067.2,
+    "tool": 5420.5,
+    "search:bm25": 0.1,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 5419.3,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4161,
+    "tokens_out": 115,
+    "cost_usd": 0.0015358,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "22c630d5389d4c7281c0bba789d6aa4d",
+   "stop_reason": "final",
+   "answer_chars": 277,
+   "run": 3
+  },
+  {
+   "question": "Які вимоги до опису тікета?",
+   "status": 200,
+   "ttft_ms": 18807.37305599996,
+   "e2e_ms": 18939.363808000053,
+   "stages_ms": {
+    "guard_input": 0.0,
+    "throttle": 6187.1,
+    "llm": 7765.0,
+    "tool": 4975.4,
+    "search:bm25": 0.1,
+    "search:embed_query": 0.1,
+    "search:vector": 0.3,
+    "search:rerank": 4974.4,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4108,
+    "tokens_out": 133,
+    "cost_usd": 0.0015649,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "d425401997614dc2be4aed670c8be524",
+   "stop_reason": "final",
+   "answer_chars": 308,
+   "run": 3
+  },
+  {
+   "question": "Як визначити пріоритет для сайту категорії VIP?",
+   "status": 200,
+   "ttft_ms": 36087.193674000446,
+   "e2e_ms": 36088.451530000384,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 4236.3,
+    "llm": 16005.4,
+    "tool": 15833.7,
+    "search:bm25": 0.4,
+    "search:embed_query": 24.6,
+    "search:vector": 0.7,
+    "search:rerank": 15806.0,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10700,
+    "tokens_out": 76,
+    "cost_usd": 0.0034,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "d67dcf03effb4b6bb62f9b5d75efa171",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 3
+  },
+  {
+   "question": "Хто погоджує роботи на сайті в години пікового навантаження?",
+   "status": 200,
+   "ttft_ms": 31636.6499249998,
+   "e2e_ms": 31637.64134900066,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 13363.1,
+    "tool": 16695.1,
+    "search:bm25": 0.5,
+    "search:embed_query": 43.2,
+    "search:vector": 0.7,
+    "search:rerank": 16647.7,
+    "throttle": 1560.2,
+    "guard_output": 0.0
+   },
+   "usage": {
+    "tokens_in": 10494,
+    "tokens_out": 92,
+    "cost_usd": 0.0033782,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "e981cdc914424fbf83b6a48e909b81a1",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 3
+  },
+  {
+   "question": "Як діяти при спрацюванні датчика дверей шафи?",
+   "status": 200,
+   "ttft_ms": 30627.78745000014,
+   "e2e_ms": 30818.75967399992,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 13913.9,
+    "tool": 16029.3,
+    "search:bm25": 0.4,
+    "search:embed_query": 27.9,
+    "search:vector": 0.7,
+    "search:rerank": 15998.5,
+    "throttle": 863.3,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10524,
+    "tokens_out": 207,
+    "cost_usd": 0.0036747,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "d9f1dc323de84d6c96c8fb293d415d65",
+   "stop_reason": "final",
+   "answer_chars": 467,
+   "run": 3
+  },
+  {
+   "question": "Що робити при низькій напрузі на вводі живлення?",
+   "status": 200,
+   "ttft_ms": 37154.64027800044,
+   "e2e_ms": 44799.46255699997,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "throttle": 8336.7,
+    "llm": 20643.8,
+    "tool": 15804.6,
+    "search:bm25": 0.5,
+    "search:embed_query": 29.4,
+    "search:vector": 0.9,
+    "search:rerank": 15772.2,
+    "guard_output": 0.5
+   },
+   "usage": {
+    "tokens_in": 10533,
+    "tokens_out": 480,
+    "cost_usd": 0.0043599,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "8547ecb0d1d34c089b152eb239933a73",
+   "stop_reason": "final",
+   "answer_chars": 1132,
+   "run": 3
+  },
+  {
+   "question": "Які дані додати в тікет при аварії транспорту?",
+   "status": 200,
+   "ttft_ms": 29722.687211000448,
+   "e2e_ms": 29723.78806100005,
+   "stages_ms": {
+    "guard_input": 0.1,
+    "llm": 10390.3,
+    "tool": 15004.2,
+    "search:bm25": 0.4,
+    "search:embed_query": 27.2,
+    "search:vector": 0.9,
+    "search:rerank": 14974.0,
+    "throttle": 4316.8,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 10180,
+    "tokens_out": 76,
+    "cost_usd": 0.003244,
+    "steps": 4
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "964690c0d5d14b5198cbae33cc15ca20",
+   "stop_reason": "final",
+   "answer_chars": 35,
+   "run": 3
+  },
+  {
+   "question": "Що таке аварія рівня Minor?",
+   "status": 200,
+   "ttft_ms": 9058.282957999836,
+   "e2e_ms": 9059.126412000296,
+   "stages_ms": {
+    "guard_input": 0.6,
+    "llm": 3303.9,
+    "tool": 5744.8,
+    "search:bm25": 0.2,
+    "search:embed_query": 13.6,
+    "search:vector": 0.3,
+    "search:rerank": 5730.1,
+    "guard_output": 0.1
+   },
+   "usage": {
+    "tokens_in": 4127,
+    "tokens_out": 69,
+    "cost_usd": 0.0014106,
+    "steps": 2
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "fallback": false,
+   "trace_id": "98f62e1b3e054201b4028faf9e603137",
+   "stop_reason": "final",
+   "answer_chars": 151,
+   "run": 3
+  }
+ ]
+}

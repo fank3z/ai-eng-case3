@@ -86,7 +86,7 @@ def test_cache_hit_on_normalized_question(api):
 def test_cache_key_depends_on_prompt_model_role_corpus(api):
     cfg = api.cfg
     base = C.cache_key("q", ["m1"], cfg, "noc", 1, "c1")
-    cfg2 = {**cfg, "prompts": {**cfg["prompts"], "system": "v3"}}
+    cfg2 = {**cfg, "prompts": {**cfg["prompts"], "system": cfg["prompts"]["system"] + "-changed"}}
     assert base != C.cache_key("q", ["m1"], cfg2, "noc", 1, "c1")       # версія промпту
     assert base != C.cache_key("q", ["m2"], cfg, "noc", 1, "c1")        # модель
     assert base != C.cache_key("q", ["m1"], cfg, "field", 1, "c1")      # роль доступу
