@@ -63,6 +63,7 @@ def build_runtime(agent_cfg: dict) -> Runtime:
     rt = Runtime(agent_cfg)
     try:   # прогрів і таймери підетапів пошуку (BM25 / embedding запиту / vector / rerank)
         s = rt.search._load()
+        rt.search("аварія рівня Major", top_k=1)   # перший прогін моделей (холодний rerank > tool_timeout_s)
         timed_method(s.bm25, "scores", "search:bm25")
         timed_method(s.embedder, "embed", "search:embed_query")
         timed_method(s.store, "search", "search:vector")
@@ -103,6 +104,11 @@ async def lifespan(app: FastAPI):
         app.state.provider = ProviderGateway(backend, s, app.state.alerts)
     app.state.tracer = TraceWriter(s.log_dir)
     app.state.runtime = getattr(app.state, "runtime", None)
+    import os
+    if app.state.runtime is None and os.getenv("GATEWAY_WARMUP", "1") == "1":
+        t0 = time.perf_counter()   # прогрів: індекс + embedding + rerank до першого запиту
+        app.state.runtime = await asyncio.to_thread(build_runtime, app.state.agent_cfg)
+        log.info("warm-up done in %.1f s", time.perf_counter() - t0)
     app.state.runtime_lock = asyncio.Lock()
     app.state.sessions = OrderedDict()
     app.state.instance = uuid.uuid4().hex[:8]
